@@ -21,7 +21,7 @@ export default function ThanksWhatsNextPage() {
             <p className="lead">Prepare one representative workflow, its source records, expected output, and reviewer. This keeps the conversation specific and useful.</p>
             <div className="ob-thank-actions">
               <a className="btn primary" href="/services">Review bookkeeping services</a>
-              <a className="ob-text-link" href="/blog/bookkeeping-outsourcing-due-diligence-checklist">Use the buyer checklist</a>
+              Use a buyer checklist
             </div>
           </div>
         </section>
