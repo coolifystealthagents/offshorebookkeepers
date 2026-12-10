@@ -1,8 +1,10 @@
+import { closeExamples } from '../close-examples';
+import '../close-examples.css';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Header, Footer, JsonLd } from '../../components';
 import { fleetServices, serviceGroups, workflowSteps } from '../../fleet-data';
-import { servicePhoto } from '../../service-photos';
+import { servicePhoto } from '../photos';
 
 export function generateStaticParams() {
   return fleetServices.map((service) => ({ slug: service.slug }));
@@ -24,6 +26,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const service = fleetServices.find((item) => item.slug === slug);
   if (!service) notFound();
+  const closeExample = closeExamples[service.slug];
   const group = serviceGroups.find((item) => item.id === service.group)!;
   const related = fleetServices.filter((item) => item.group === service.group && item.slug !== service.slug).slice(0, 3);
   const base = 'https://offshorebookkeepers.com';
@@ -121,9 +124,27 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
+        {closeExample && <>
+          <section className="ob-detail-section is-tinted" id="review-example">
+            <div className="container ob-editorial-example">
+              <h2>{closeExample.title}</h2>
+              <p><strong>Illustrative example</strong></p>
+              <p>{closeExample.example}</p>
+              <h3>What your reviewer receives</h3>
+              <p>{closeExample.handoff}</p>
+            </div>
+          </section>
+          <section className="ob-detail-section" id="review-faq">
+            <div className="container ob-review-faq">
+              <h2>Questions about the handoff</h2>
+              <details><summary>{closeExample.question}</summary><p>{closeExample.answer}</p></details>
+            </div>
+          </section>
+        </>}
+
         {related.length > 0 && <section className="ob-detail-section" id="related"><div className="container"><div className="ob-section-heading"><div><p className="eyebrow">Related workflows</p><h2>Build the next connected scope.</h2></div><a className="ob-text-link" href="/services">See all services</a></div><div className="ob-related-grid">{related.map((item) => <a href={`/services/${item.slug}`} key={item.slug}><img src={servicePhoto(item.slug, item.group).src} alt={servicePhoto(item.slug, item.group).alt} loading="lazy" /><span>{item.navLabel}</span><p>{item.summary}</p><b>Explore service →</b></a>)}</div></div></section>}
 
-        <section className="ob-final-cta"><div className="container ob-final-cta-grid"><div><p className="eyebrow">Scope this workflow</p><h2>Turn {service.navLabel.toLowerCase()} into a role your reviewer can manage.</h2></div><a className="btn primary" href="/contact-us">Book a free scope call</a></div></section>
+        <section className="ob-final-cta"><div className="container ob-final-cta-grid"><div><p className="eyebrow">Scope this workflow</p><h2>Turn {service.navLabel.toLowerCase()} into a role your reviewer can manage.</h2></div><a className="btn primary" href="/contact-us">{closeExample?.cta ?? 'Book a free scope call'}</a></div></section>
       </main>
       <Footer />
     </>

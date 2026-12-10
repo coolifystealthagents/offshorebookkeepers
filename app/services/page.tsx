@@ -1,8 +1,9 @@
+import './close-examples.css';
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import { Header, Footer, JsonLd, PageHero } from '../components';
 import { fleetServices, serviceGroups } from '../fleet-data';
-import { servicePhoto } from '../service-photos';
+import { servicePhoto } from './photos';
 
 export const metadata: Metadata = {
   title: 'Offshore Bookkeeping Services',
@@ -76,6 +77,9 @@ export default function ServicesPage() {
 
         <div className="ld-catalog">
           <div className="ld-container">
+            <nav className="ob-catalog-jumps" aria-label="Bookkeeping service categories">
+              {serviceGroups.map(group => <a key={group.id} href={`#${group.id}`}>{group.title}</a>)}
+            </nav>
             {serviceGroups.map((group) => {
               const services = fleetServices.filter((service) => service.group === group.id);
               return (

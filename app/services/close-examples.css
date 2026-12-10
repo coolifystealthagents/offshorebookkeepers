@@ -1,0 +1,14 @@
+.ob-editorial-example h3 { margin-top: 2rem; }
+.ob-editorial-example p { max-width: 74ch; }
+.ob-review-faq h2 { text-align: center; }
+.ob-review-faq details {
+  max-width: 52rem;
+  margin: 1.5rem auto 0;
+  padding: 1rem;
+  border: 1px solid currentColor;
+}
+.ob-review-faq summary { cursor: pointer; }
+
+.ob-catalog-jumps { display:flex; flex-wrap:wrap; gap:.8rem 1.4rem; padding-block:1rem; }
+.ob-catalog-jumps a { text-decoration:underline; text-underline-offset:.2em; }
+.ob-services-page .ld-group { scroll-margin-top:9rem; }
