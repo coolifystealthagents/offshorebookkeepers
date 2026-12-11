@@ -6,6 +6,30 @@ export const closeExamples: Record<string, {
   answer: string;
   cta: string;
 }> = {
+  'client-invoice-preparation': {
+    title: 'Keep a milestone invoice on hold until the client accepts the work',
+    example: 'A bill is due on the schedule, but the delivery note shows only one of two required items. Prepare the draft, attach that note and the cited contract milestone, then flag the missing acceptance. Once the delivery owner provides it, the billing reviewer can approve the charge and record release.',
+    handoff: 'The reviewer receives the draft, rate and source references, and any open approval. Once issued, the invoice number, delivery record, and follow-up date move into receivables.',
+    question: 'Can recurring invoices be sent on a schedule?',
+    answer: 'Yes, within an approved cadence and release rule. Hold any invoice with changed terms, a new billing contact, or a missing source event for review.',
+    cta: 'Scope your client invoicing workflow',
+  },
+  'outsourced-loan-and-debt-schedule-bookkeeping-services': {
+    title: 'Explain a lender fee before the balance is signed off',
+    example: 'A bank debit agrees to the lender’s payment total, but the lender added a fee outside the regular schedule. Link the debit and statement, break out the amounts the lender identifies, and put the fee in the controller review queue with its effect on the rollforward.',
+    handoff: 'The controller gets the lender and ledger reconciliation, the movement schedule, and each unresolved item with its source and proposed treatment. Treasury handles any missing lender clarification.',
+    question: 'Can the schedule include a refinancing?',
+    answer: 'It can show sourced payoff, new debt and payment activity as separate lines. Your controller determines the treatment of fees, old balances, and any related entries.',
+    cta: 'Review your loan and debt schedules',
+  },
+  'sales-tax-data-support': {
+    cta: 'Discuss activity statement evidence',
+    title: 'Keep Australian activity statement evidence with its reporting period',
+    example: 'An Australian business has a late supplier invoice and a payroll withholding adjustment near a reporting cutoff. Preserve the source dates and the workpaper previously approved for the period. Send the tax owner the affected transaction lines and unresolved classification questions before preparing the next period’s records.',
+    handoff: 'The handoff can include bank and ledger tie-outs, GST transaction detail, relevant withholding totals, supporting documents, and a dated exceptions register for BAS or IAS review. Your authorized Australian tax adviser decides classifications, amendments and lodgment.',
+    question: 'Can the bookkeeper prepare support for a BAS or IAS review?',
+    answer: 'Yes, within your adviser’s instructions. Agree which statements, transaction periods and ledger accounts belong in the workpaper. The adviser decides what appears in the return and who lodges it.',
+  },
   'month-end-close-support': {
     title: 'Close a month with one accrual still under review',
     example: 'A January expense invoice arrives after AP cutoff. The bookkeeper links the receiving evidence, flags the month affected, and drafts the accrual support beside the accounts already reconciled. The close calendar names the controller as approver and shows whether reporting can proceed while the entry is open.',
@@ -39,11 +63,11 @@ export const closeExamples: Record<string, {
     cta: 'Discuss an accounts receivable handoff',
   },
   'payroll-journal-preparation': {
-    title: 'Trace a payroll liability difference to its source',
-    example: 'The payroll provider’s period report does not match the ledger liability after a tax payment. The preparer compares payroll-period, payment, and posting dates, and flags the difference without reclassifying it before the controller reviews the source.',
-    handoff: 'Send the prepared journal, tie-out to the payroll reports and general ledger, and a variance note. The payroll provider and designated tax or finance owner retain filing and approval responsibilities.',
-    question: 'Who changes the payroll tax filing if a difference is found?',
-    answer: 'Your payroll provider or authorized tax owner evaluates the filing. The bookkeeper furnishes ledger and payroll evidence for that review.',
+    title: 'Tie payroll returns and benefit liabilities back to source reports',
+    example: 'A quarterly payroll report and the general ledger show different tax liabilities after an adjustment. Prepare a quarter-by-quarter Form 941 tie-out and keep year-end W-2 comparison on a separate workpaper. For benefit and 401(k) liabilities, track deductions, employer contributions, provider invoices and remittances by payroll period so timing differences have an owner.',
+    handoff: 'Send the draft entry, approved payroll reports, year-end and quarterly comparison, benefit expense and liability schedules, and unallocated payments. The controller approves entries. Payroll and tax owners confirm reportable wages, filings, and corrections.',
+    question: 'What if a benefit balance differs from the provider invoice?',
+    answer: 'Match payroll deductions and employer contributions to the provider period and actual remittance. Give the benefits owner missing enrollments, disputed charges or plan questions and give the controller any proposed entry.',
     cta: 'Review payroll journal preparation',
   },
   'daily-transaction-coding': {

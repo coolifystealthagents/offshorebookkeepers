@@ -64,6 +64,8 @@ const requiredSlugs = [
   'ecommerce-bookkeeping',
   'property-bookkeeping',
   'law-firm-bookkeeping',
+  'client-invoice-preparation',
+  'outsourced-loan-and-debt-schedule-bookkeeping-services',
 ];
 
 const legacyTargets = [

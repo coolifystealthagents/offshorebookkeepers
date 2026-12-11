@@ -272,6 +272,76 @@ export const fleetServices: readonly FleetService[] = [
     firstWeek: ['Document account and matter structure', 'Review firm-provided trust procedures', 'Complete a supervised reconciliation sample'],
     illustration: { src: '/illustrations/services/law-firm-bookkeeping.svg', alt: 'Operating-account and trust-account records remain in separate lanes before supervised reconciliation and firm approval.', caption: 'Separate operating and trust lanes → supervised reconciliation → firm approval.' },
   }),
+  define({
+    slug: 'client-invoice-preparation',
+    title: 'Client Invoice Preparation',
+    navLabel: 'Client invoices',
+    group: 'payables-receivables',
+    summary: 'Turn approved billing events into draft customer invoices, with clear evidence for release and a handoff to receivables.',
+    problem: 'A billing schedule can say an invoice is due while the supporting milestone is still open. Keep the contract schedule, accepted delivery evidence, and draft invoice together. This lets the billing owner see exactly what is ready and what needs review.',
+    tasks: [
+      'Build the billing worklist from approved service periods, orders, timesheets, or milestone confirmations.',
+      'Prepare draft invoice lines with the approved customer, currency, dates, rates, and references.',
+      'Flag address changes, discounts, credits, gaps in delivery evidence, or work orders that do not agree with the billing schedule.',
+      'After approval, record invoice delivery or exception status under the agreed process and link the record to the receivables queue.',
+    ],
+    inputs: [
+      'Approved billing calendar, customer records and rates',
+      'Delivery, milestone, or service-period evidence',
+      'Review thresholds, invoice template, portal instructions and release owner',
+    ],
+    outputs: [
+      'Draft invoices linked to supporting records',
+      'A billing calendar with issued, held, and deferred states',
+      'A receivables handoff with issued invoice date, delivery status, and open exceptions',
+    ],
+    controls: [
+      'Your billing lead approves the charge, rate changes, credits and invoice release.',
+      'Your accounting owner sets tax treatment and accounting policy.',
+      'Ready drafts and invoices actually sent stay in separate states.',
+    ],
+    firstWeek: [
+      'Compare recurring and milestone invoices against approved examples',
+      'Review purchases and service events that must be held before draft billing',
+      'Reconcile the first draft register to the invoices approved for release',
+    ],
+    illustration: { src: '/service-photography/client-invoice-preparation.webp', alt: 'A draft invoice is created from approved billing evidence.', caption: 'Approved billing event → Draft invoice → Billing owner review' },
+  }),
+  define({
+    slug: 'outsourced-loan-and-debt-schedule-bookkeeping-services',
+    title: 'Loan and Debt Schedule Support',
+    navLabel: 'Debt schedules',
+    group: 'close-reporting',
+    summary: 'Maintain loan schedules, trace statement payments to the ledger, and prepare period-end differences for controller review.',
+    problem: 'What left the bank account may combine principal, interest and other charges. Start with the lender’s breakdown and track each debt separately, so a balance movement is traceable through the lender statement and close workpaper.',
+    tasks: [
+      'Maintain a schedule by loan, entity, currency and statement period from approved records.',
+      'Compare cash transactions with lender activity and show principal, interest, and fees from source evidence.',
+      'Roll opening balances through drawdowns, payments, or other changes and identify differences against lender and ledger balances.',
+      'Prepare proposed period-end entries and list unanswered terms questions for the authorized finance owner.',
+    ],
+    inputs: [
+      'Executed agreement or approved summary, lender statements, and repayment schedule',
+      'Latest approved loan workpaper, bank statements and ledger activity',
+      'Close calendar, account mapping, and Treasury and controller owners',
+    ],
+    outputs: [
+      'A debt rollforward with source links by loan and period',
+      'An exception list for unclassified fees, unsplit payments or schedule gaps',
+      'A close handoff with proposed entries, owner, and decision date',
+    ],
+    controls: [
+      'Your controller approves accounting classifications, entries, and final balances.',
+      'Your Treasury owner handles lender communications and financing decisions.',
+      'Keep forecasted payments, posted cash movements and lender-confirmed allocations distinct.',
+    ],
+    firstWeek: [
+      'Tie each opening balance to the last reviewed schedule and lender statement',
+      'Reconcile a normal payment and a nonroutine charge using the agreed account map',
+      'Sample first-period workpapers with the controller before increasing schedule volume',
+    ],
+    illustration: { src: '/service-photography/outsourced-loan-and-debt-schedule-bookkeeping-services.webp', alt: 'Debt activity is matched and passed to the close reviewer.', caption: 'Lender activity → Debt rollforward → Controller review' },
+  }),
 ];
 
 export const postsPerPage = 20;
