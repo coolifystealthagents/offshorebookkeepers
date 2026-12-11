@@ -145,8 +145,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         {related.length > 0 && <section className="ob-detail-section" id="related"><div className="container"><div className="ob-section-heading"><div><p className="eyebrow">Related workflows</p><h2>Build the next connected scope.</h2></div><a className="ob-text-link" href="/services">See all services</a></div><div className="ob-related-grid">{related.map((item) => <a href={`/services/${item.slug}`} key={item.slug}><img src={servicePhoto(item.slug, item.group).src} alt={servicePhoto(item.slug, item.group).alt} loading="lazy" /><span>{item.navLabel}</span><p>{item.summary}</p><b>Explore service →</b></a>)}</div></div></section>}
 
         <section className="ob-final-cta"><div className="container ob-final-cta-grid"><div><p className="eyebrow">Scope this workflow</p><h2>Turn {service.navLabel.toLowerCase()} into a role your reviewer can manage.</h2></div><a className="btn primary" href="/contact-us">{closeExample?.cta ?? 'Book a free scope call'}</a></div></section>
-      </main>
+      <ScopeExample id={slug}/></main>
       <Footer />
     </>
   );
 }
+import ScopeExample from "../ScopeExample";
