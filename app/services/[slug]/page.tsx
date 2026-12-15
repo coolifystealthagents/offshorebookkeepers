@@ -1,3 +1,4 @@
+import serviceReviews from "../service-reviews.json";
 import { closeExamples } from '../close-examples';
 import '../close-examples.css';
 import type { Metadata } from 'next';
@@ -26,6 +27,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const service = fleetServices.find((item) => item.slug === slug);
   if (!service) notFound();
+  const review = serviceReviews[slug as keyof typeof serviceReviews];
   const closeExample = closeExamples[service.slug];
   const group = serviceGroups.find((item) => item.id === service.group)!;
   const related = fleetServices.filter((item) => item.group === service.group && item.slug !== service.slug).slice(0, 3);
@@ -124,23 +126,25 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        {closeExample && <>
+        <>
           <section className="ob-detail-section is-tinted" id="review-example">
             <div className="container ob-editorial-example">
+              {closeExample ? <>
               <h2>{closeExample.title}</h2>
               <p><strong>Illustrative example</strong></p>
               <p>{closeExample.example}</p>
               <h3>What your reviewer receives</h3>
-              <p>{closeExample.handoff}</p>
+              <p>{closeExample.handoff}</p><h3 data-service-review="">{review.heading}</h3>
+            </> : <h2 data-service-review="">{review.heading}</h2>}<p>{review.example}</p>
             </div>
           </section>
           <section className="ob-detail-section" id="review-faq">
             <div className="container ob-review-faq">
               <h2>Questions about the handoff</h2>
-              <details><summary>{closeExample.question}</summary><p>{closeExample.answer}</p></details>
+              {closeExample && <details><summary>{closeExample.question}</summary><p>{closeExample.answer}</p></details>}<details data-service-review-faq=""><summary>{review.question}</summary><p>{review.answer}</p></details>
             </div>
           </section>
-        </>}
+        </>
 
         {related.length > 0 && <section className="ob-detail-section" id="related"><div className="container"><div className="ob-section-heading"><div><p className="eyebrow">Related workflows</p><h2>Build the next connected scope.</h2></div><a className="ob-text-link" href="/services">See all services</a></div><div className="ob-related-grid">{related.map((item) => <a href={`/services/${item.slug}`} key={item.slug}><img src={servicePhoto(item.slug, item.group).src} alt={servicePhoto(item.slug, item.group).alt} loading="lazy" /><span>{item.navLabel}</span><p>{item.summary}</p><b>Explore service →</b></a>)}</div></div></section>}
 

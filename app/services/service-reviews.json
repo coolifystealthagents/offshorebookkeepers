@@ -1,0 +1,140 @@
+{
+  "accounts-payable-processing": {
+    "heading": "Keep a disputed invoice outside the ready queue",
+    "example": "An invoice includes delivery charges the buyer did not expect. Separate the undisputed records from the dispute and keep the receipt, invoice, and buyer correspondence together. Give the payables reviewer a dated exception entry and avoid routing it as ready.",
+    "question": "What proves a hold is ready to clear?",
+    "answer": "Record the reviewer’s resolution, the accepted source document, and the date the hold was lifted."
+  },
+  "accounts-receivable-support": {
+    "heading": "Carry a partial receipt through to the customer balance",
+    "example": "A customer pays less than the invoice total and sends a note naming one line. Capture the payment reference, the stated deduction, and the remaining balance for review. Leave the reason open until the receivables owner confirms it.",
+    "question": "Who approves a credit for a short payment?",
+    "answer": "The authorized receivables owner approves credits and write-offs. Support can document the customer’s explanation and match the available records."
+  },
+  "audit-document-support": {
+    "heading": "Keep replacements visible in the evidence index",
+    "example": "A reviewer requests a signed copy after the audit schedule already includes a draft. Attach the signed version to the request, label the superseded draft, and reset the evidence index link to the approved working copy.",
+    "question": "How are outstanding audit requests handed over?",
+    "answer": "Give the owner the request identifier, evidence needed, person assigned, and date the last follow-up was sent."
+  },
+  "bank-reconciliation-support": {
+    "heading": "Distinguish an outstanding transfer from a duplicate",
+    "example": "A transfer appears on one bank statement before cutoff and on the destination statement the next day. Link the two entries with the amount and value date. Show the period-end timing item in the reconciliation notes.",
+    "question": "What happens when the paired transfer never appears?",
+    "answer": "Keep it on the open-item list with its age and evidence so the reviewer can investigate."
+  },
+  "bookkeeping-cleanup-catch-up": {
+    "heading": "Rebuild the monthly record trail before closing a backlog",
+    "example": "The first statement in a catch-up period starts with an unreconciled balance. Identify the last approved reconciliation, set the cutoff, and distinguish missing records from classification questions for the controller.",
+    "question": "How is work staged across several missing months?",
+    "answer": "Agree on the earliest reliable opening balance and show completion by period and account with outstanding evidence identified."
+  },
+  "bookkeeping-system-migration-support": {
+    "heading": "Compare trial balances at the conversion date",
+    "example": "The old system includes an adjustment entered after the conversion export. Record both versions, compare affected account balances, and bring the gap to the conversion reviewer before agreeing the opening balances.",
+    "question": "Who decides the final account mapping?",
+    "answer": "The finance owner reviews and approves mappings. Where ambiguity remains, record the source account, proposed destination, and reason for review."
+  },
+  "cash-forecast-dashboard-support": {
+    "heading": "Separate a delayed collection from a forecast assumption change",
+    "example": "A payment expected Tuesday is now forecast for the following week. Carry the prior date and supporting correspondence into the refreshed forecast. Mark the timing change so reviewers can distinguish it from new spending or a missing receipt.",
+    "question": "What should a rolling cash view disclose?",
+    "answer": "Show its cutoff date, key assumptions, source dates, and which amounts remain provisional."
+  },
+  "client-invoice-preparation": {
+    "heading": "Trace the approved quantity through a draft invoice",
+    "example": "A purchase order allows a fixed quantity but the delivery record confirms only part was shipped. Draft from the approved billing rule, attach the delivery reference, and place any remaining quantity in the billing owner’s review list.",
+    "question": "Can draft invoices be sent automatically?",
+    "answer": "Agree on authorized send rules first. Hold incomplete items when contract terms, quantities, or customer details require a decision."
+  },
+  "daily-transaction-coding": {
+    "heading": "Isolate a mixed receipt for coding review",
+    "example": "A charge includes an ordinary recurring expense and an item without an established category. Link the itemized receipt, code supported lines under the documented policy, and send the uncertain line to an authorized reviewer.",
+    "question": "Can account coding rules expand over time?",
+    "answer": "Yes. Record approved decisions in the coding guide so a recurring charge receives consistent treatment later."
+  },
+  "ecommerce-bookkeeping": {
+    "heading": "Review the payout bridge with its source breakdown",
+    "example": "A store payout is lower than the order total after fees and returns. Tie the payout to the provider’s settlement export, separate the fee and return lines, and list any carryover items by date for finance review.",
+    "question": "How are pending refunds shown at cutoff?",
+    "answer": "Label pending and settled refunds separately and retain the order and settlement references that support the timing."
+  },
+  "fixed-asset-register-support": {
+    "heading": "Keep retirement evidence with the original asset",
+    "example": "An asset is removed from service while its purchase record remains active in the register. Link the asset ID to the disposition record and flag the effective date for review. Leave changes to depreciation or disposal entries with the finance owner.",
+    "question": "What should the reviewer receive for a new asset?",
+    "answer": "Provide the purchase reference, date placed in service if documented, location, and the policy questions that still need a decision."
+  },
+  "inventory-cost-data-support": {
+    "heading": "Surface a unit conversion before comparing item cost",
+    "example": "A supplier bill lists cartons while the stock system reports individual units. Record pack size and source references, recalculate the comparison for review, and flag any invoice where the conversion is still unconfirmed.",
+    "question": "Who sets the inventory valuation policy?",
+    "answer": "The authorized accounting owner sets and approves the policy. Support maintains the source and conversion evidence."
+  },
+  "job-costing-support": {
+    "heading": "Keep a shared invoice split traceable to the job owner",
+    "example": "One supplier invoice covers two jobs, and the supporting work order identifies only one. Apply the documented allocation to supported costs and flag remaining lines with the source and owner. Leave an unexplained split pending.",
+    "question": "What evidence supports moving a charge between jobs?",
+    "answer": "Retain the original job, proposed job, work order or owner confirmation, and date of review."
+  },
+  "law-firm-bookkeeping": {
+    "heading": "Keep client-fund questions visible during ordinary bookkeeping",
+    "example": "A bank memo is ambiguous about whether funds relate to a client matter or the firm’s operating activity. Keep the item in the designated review state and give the authorized finance or trust-account owner the bank and ledger references.",
+    "question": "Who determines how client funds are handled?",
+    "answer": "The firm’s authorized owner applies its trust-account procedures and professional obligations. Bookkeeping support records the evidence and open questions."
+  },
+  "management-reporting-support": {
+    "heading": "Show an adjustment apart from an operational change",
+    "example": "A prior-period correction alters the latest variance report. Keep the operating driver and journal effect on separate lines, cite source dates, and show which comparison period changed so readers can interpret performance accurately.",
+    "question": "What accompanies a draft management pack?",
+    "answer": "Provide the report date, data cutoff, comparison set, and unresolved reconciliation items affecting the numbers."
+  },
+  "month-end-close-support": {
+    "heading": "Keep the close checklist accurate after a late entry",
+    "example": "A late invoice affects accounts already marked reviewed. Link the supporting documents, reopen the affected control under the established process, and show the finance reviewer which schedules need another check.",
+    "question": "What evidence travels with a close checklist?",
+    "answer": "Include the reconciliation links, unresolved items, current version, and each reviewer’s confirmation status."
+  },
+  "outsourced-loan-and-debt-schedule-bookkeeping-services": {
+    "heading": "Keep interest and principal differences traceable",
+    "example": "A lender statement disagrees with the working debt schedule after an extra payment. Tie the payment to the statement and current amortization schedule, then flag the difference for the reviewer before any ledger change.",
+    "question": "Who approves a change to debt classifications?",
+    "answer": "The authorized finance owner confirms classification and any ledger entry. The schedule should retain the lender’s supporting records."
+  },
+  "payroll-journal-preparation": {
+    "heading": "Handle a correction that spans two payroll periods",
+    "example": "A payroll amendment arrives after the earlier export was reviewed. Preserve the original and revised payroll totals, identify the difference by pay period, and give the reviewer both references before the journal is changed.",
+    "question": "How much employee detail belongs in a handoff?",
+    "answer": "Use approved access rules. Share the totals and references required for review and keep individual data in the designated payroll system."
+  },
+  "property-bookkeeping": {
+    "heading": "Keep receipts tied to the correct property",
+    "example": "A contractor bills work across two buildings, but only one line names a unit. Assign supported lines under the existing rules and send unclear items to the property owner with the invoice and job references.",
+    "question": "What records help review an owner statement?",
+    "answer": "Provide property-level transaction references, documented allocations, and open items awaiting approval."
+  },
+  "receipt-expense-documentation": {
+    "heading": "Match a replacement receipt without creating a second expense",
+    "example": "An employee submits a clearer photograph after the initial expense was logged. Link both submissions to the same claim, label the replacement, and have the reviewer check itemization against the card entry.",
+    "question": "What happens when a receipt is missing at cutoff?",
+    "answer": "Keep the transaction and reason visible in the exception list using the company’s documented missing-receipt process."
+  },
+  "sales-tax-data-support": {
+    "heading": "Group adjustments with the tax period they affect",
+    "example": "A credit issued this month references an older taxable sale. Record both dates, the original source entry, and the jurisdiction fields needed by the tax reviewer. Keep the adjustment pending when treatment is unclear.",
+    "question": "Does the support team determine filing treatment?",
+    "answer": "The authorized tax owner determines treatment and filings. Support prepares the transaction data and source evidence."
+  },
+  "timesheet-employee-expense-support": {
+    "heading": "Keep an approval change from overwriting the source time entry",
+    "example": "A supervisor corrects a job code after a timesheet was submitted. Record who confirmed the correction and which entry it affects. Preserve the original record and update the reviewer’s worklist with the current status.",
+    "question": "Can an expense be reviewed before the timesheet is approved?",
+    "answer": "Track them as separate work items using the client’s approval rules. Show dependencies where the expense needs the time record as evidence."
+  },
+  "vendor-records-1099-support": {
+    "heading": "Keep duplicate vendor names from splitting the evidence",
+    "example": "Two supplier records have similar names but only one matches the submitted tax information. Restrict access to the underlying document and give the authorized reviewer the record IDs and completion status before any merge.",
+    "question": "Who determines whether a vendor is reportable?",
+    "answer": "The client’s tax or accounting owner makes that determination. Support can track requested fields, receipt, and incomplete records."
+  }
+}
