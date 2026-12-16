@@ -1,3 +1,4 @@
+import Planning from "../../Planning";
 import type { CSSProperties } from 'react';
 import { notFound } from 'next/navigation';
 import { Header, Footer, PageHero } from '../../../components';
@@ -75,7 +76,7 @@ export default async function BlogPage({ params }: { params: Promise<{ page: str
             </nav>
           </div>
         </section>
-      </main>
+      <Planning /></main>
       <Footer />
     </>
   );

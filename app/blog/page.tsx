@@ -1,3 +1,4 @@
+import Planning from "./Planning";
 import type { CSSProperties } from 'react';
 import { Header, Footer, PageHero } from '../components';
 import { blogPosts, site } from '../data';
@@ -89,7 +90,7 @@ export default function Blog() {
             </nav>
           </div>
         </section>
-      </main>
+      <Planning /></main>
       <Footer />
     </>
   );

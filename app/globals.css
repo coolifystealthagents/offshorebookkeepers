@@ -124,3 +124,11 @@ html, body { overflow-x: clip !important; }
   .article-toc-mobile[open]{position:static!important}
   .article-toc-mobile nav{max-height:min(50vh,360px);overflow:auto}
 }
+
+
+body main .editorial-planning{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:20px;max-width:1280px;width:92%;margin:44px auto}
+body main .editorial-planning aside[data-blog-banner-slot]{position:static!important;display:flex!important;flex-flow:column;align-items:start;justify-content:space-between;gap:20px;margin:0!important;padding:26px!important;background:#fff!important;color:#192329!important;width:auto!important;border:1px solid #d1d5d6!important;border-top:4px solid rgb(201, 243, 106)!important;box-shadow:none!important;min-width:0}
+body main .editorial-planning aside[data-blog-banner-slot] :is(h2,h3,p){color:#192329!important;font-family:"Instrument Sans", system-ui, sans-serif!important;text-transform:none!important;letter-spacing:normal!important}
+body main .editorial-planning aside[data-blog-banner-slot] :is(h2,h3){font-size:1.45rem!important;line-height:1.17!important;margin:10px 0}
+body main .editorial-planning aside[data-blog-banner-slot] p{font-size:1rem!important;line-height:1.5!important}
+body main .editorial-planning aside[data-blog-banner-slot] a.btn{background:rgb(201, 243, 106)!important;color:#121b18!important;border-radius:999px!important;font-family:"Instrument Sans", system-ui, sans-serif!important;box-shadow:none!important;white-space:normal}

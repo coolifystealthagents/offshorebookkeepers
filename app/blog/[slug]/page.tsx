@@ -1,3 +1,4 @@
+import Planning from "../Planning";
 import { notFound } from 'next/navigation';
 import { Header, Footer, CTA, JsonLd } from '../../components';
 import { ArticleBody } from '../../article-body';
@@ -286,7 +287,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
           )}
         </div><ArticleSidebar items={toc} published={formatReaderDate(post.published)} updated={formatReaderDate(post.updated)} readingLabel={`${post.minutes || 7} minute read`} related={(post.relatedLinks || []).map((link: readonly string[]) => ({ label: link[0], href: link[1] }))}/></article>
         {!richArticle && <CTA />}
-      </main>
+      <Planning /></main>
       <Footer />
     </>
   );
