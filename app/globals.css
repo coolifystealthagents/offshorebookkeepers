@@ -132,3 +132,10 @@ body main .editorial-planning aside[data-blog-banner-slot] :is(h2,h3,p){color:#1
 body main .editorial-planning aside[data-blog-banner-slot] :is(h2,h3){font-size:1.45rem!important;line-height:1.17!important;margin:10px 0}
 body main .editorial-planning aside[data-blog-banner-slot] p{font-size:1rem!important;line-height:1.5!important}
 body main .editorial-planning aside[data-blog-banner-slot] a.btn{background:rgb(201, 243, 106)!important;color:#121b18!important;border-radius:999px!important;font-family:"Instrument Sans", system-ui, sans-serif!important;box-shadow:none!important;white-space:normal}
+
+/* Leave the description available to screen readers. */
+html:root:has(link[rel="canonical"]:is([href$="offshorebookkeepers.com/"],[href$="offshorebookkeepers.com"])) body main figure.ld-photo > figcaption:not(:has(a,button,input,h1,h2,h3,blockquote)),
+html:root:has(link[rel="canonical"][href$="offshorebookkeepers.com/alternatives"]) body main figure.ld-page-media > figcaption:not(:has(a,button,input,h1,h2,h3,blockquote)),
+html:root:has(link[rel="canonical"][href$="offshorebookkeepers.com/blog"]) body main figure.ld-page-media > figcaption:not(:has(a,button,input,h1,h2,h3,blockquote)),
+html:root:has(link[rel="canonical"][href$="offshorebookkeepers.com/research"]) body main figure.ld-page-media > figcaption:not(:has(a,button,input,h1,h2,h3,blockquote)),
+html:root:has(link[rel="canonical"][href$="offshorebookkeepers.com/services"]) body main figure.ld-page-media > figcaption:not(:has(a,button,input,h1,h2,h3,blockquote)){position:absolute!important;inset:auto!important;width:1px!important;height:1px!important;min-height:0!important;min-width:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important;box-shadow:none!important;pointer-events:none!important}
