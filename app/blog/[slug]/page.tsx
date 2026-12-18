@@ -42,7 +42,7 @@ function ArticleBanner({ banner, index }: { banner: readonly string[]; index: nu
         <h2>{banner[0]}</h2>
         <span className="article-banner-copy">{banner[1]}</span>
       </div>
-      <a href={banner[2]}>{banner[3]}</a>
+      <a className="article-banner-cta owner-sheet-banner-button" data-banner-cta="true" href={banner[2]}>{banner[3]}</a>
     </aside>
   );
 }
@@ -57,7 +57,7 @@ function DetectionChart({ chart }: { chart: any }) {
     : `${value}${chart.valueSuffix || '%'}`;
   return (
     <figure className="article-visual article-chart" data-article-chart={chart.marker || 'fraud-detection'}>
-      <h2>{chart.title}</h2>
+      <h2 id="evidence-chart">{chart.title}</h2>
       <span className="visual-deck">{chart.description}</span>
       <div className="svg-scroll" role="region" aria-label={`${chart.title}. Scroll horizontally if needed.`} tabIndex={0}>
         <svg viewBox="0 0 720 330" role="img" aria-labelledby="detection-chart-title detection-chart-desc">
@@ -91,7 +91,7 @@ function HandoffGraphic({ graphic }: { graphic: any }) {
   const ownerSteps = Array.isArray(graphic.ownerSteps) ? graphic.ownerSteps : [3, 4];
   return (
     <figure className="article-visual article-process" data-article-graphic={graphic.marker || 'ap-handoff'}>
-      <h2>{graphic.title}</h2>
+      <h2 id="handoff-graphic">{graphic.title}</h2>
       <span className="visual-deck">{graphic.description}</span>
       <div className="svg-scroll" role="region" aria-label={`${graphic.title}. Scroll horizontally if needed.`} tabIndex={0}>
         <svg viewBox="0 0 900 360" role="img" aria-labelledby="handoff-title handoff-desc">
@@ -137,6 +137,14 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   const faqs = Array.isArray(post.faqs) ? post.faqs : [];
   const sources = Array.isArray(post.sources) ? post.sources : [];
   const banners = Array.isArray(post.banners) ? post.banners : [];
+  const relatedLinks = Array.isArray(post.relatedLinks) ? post.relatedLinks : [];
+  const fallbackBanners = [
+    ['Plan a controlled handoff', 'Bring one recurring workflow, its inputs, and the named reviewer.', '/contact-us', 'Plan the role'],
+    ['Map the support scope', 'Connect this guide to a practical task lane with clear inputs, review steps, and owner checks.', relatedLinks[0]?.[1] || '/services', relatedLinks[0]?.[0] || 'Review the services'],
+    ['Bring us your bookkeeping task list', 'Share the recurring queue, tools, approval points, and deadlines before candidate matching.', '/contact-us', 'Contact Us'],
+  ];
+  const activeBanners = [0, 1, 2].map((index) => banners[index] || fallbackBanners[index]);
+  const middleBannerAfter = Math.max(0, Math.floor((sections.length - 1) / 2));
   const richArticle = sections.length > 0;
   const toc = richArticle ? [
     { id: 'short-answer', label: 'The short answer' },
@@ -145,7 +153,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
     ...(post.chart ? [{ id: 'evidence-chart', label: post.chart.title }] : []),
     ...(post.graphic ? [{ id: 'handoff-graphic', label: post.graphic.title }] : []),
     ...(faqs.length ? [{ id: 'owner-questions', label: 'Questions owners ask' }] : []),
-    ...(Array.isArray(post.relatedLinks) ? [{ id: 'keep-planning', label: 'Keep planning' }] : []),
+    ...(relatedLinks.length ? [{ id: 'keep-planning', label: 'Keep planning' }] : []),
     ...(sources.length ? [{ id: 'sources', label: 'Sources' }] : []),
   ] : [
     { id: 'defined-process', label: 'Start with a defined process' },
@@ -200,35 +208,38 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
         <JsonLd data={schema} />
         <article className="container article-layout" data-article-slug={post.slug} data-article-marker={post.marker || post.slug}><div className="article-reading-column">
           <header className="article-header">
-            <span className="eyebrow">{site.brand} guide</span>
-            <h1>{post.title}</h1>
-            <p className="lead">{post.excerpt}</p>
-            {post.published && <span className="article-date">Published <time dateTime={post.published}>{formatReaderDate(post.published)}</time>{post.updated && post.updated !== post.published && <> · Updated <time dateTime={post.updated}>{formatReaderDate(post.updated)}</time></>} · {post.minutes} minute read</span>}
-            {<img className="article-featured-image" src={editorialPhoto(post.slug)} alt={post.description || post.excerpt} />}
+            <div className="article-header-copy">
+              <span className="eyebrow">{site.brand} guide</span>
+              <h1>{post.title}</h1>
+              <p className="lead">{post.excerpt}</p>
+              {post.published && <span className="article-date">Published <time dateTime={post.published}>{formatReaderDate(post.published)}</time>{post.updated && post.updated !== post.published && <> · Updated <time dateTime={post.updated}>{formatReaderDate(post.updated)}</time></>} · {post.minutes} minute read</span>}
+            </div>
+            <img className="article-featured-image" src={editorialPhoto(post.slug)} alt={post.description || post.excerpt} loading="eager" />
           </header>
           <ArticleMobileToc items={toc} />
 
           {richArticle ? (
-            <>
-              <section className="article-card article-takeaways" id="short-answer">
-                <h2>The short answer</h2>
+            <div className="article-body">
+              <section className="article-card article-takeaways">
+                <h2 id="short-answer">The short answer</h2>
                 <ul>{post.takeaways.map((item: string) => <li key={item}>{item}</li>)}</ul>
               </section>
 
+              {activeBanners[0] && <ArticleBanner banner={activeBanners[0]} index={0} />}
+
               {sections.map((section: any, index: number) => (
                 <div key={section.heading}>
-                  <section className="article-card article-section" id={anchor(section.heading)}>
-                    <h2>{section.heading}</h2>
+                  <section className="article-card article-section">
+                    <h2 id={anchor(section.heading)}>{section.heading}</h2>
                     <ArticleBody body={(section.paragraphs || [section.body]).filter(Boolean).join('\n\n')}/>
                   </section>
-                  {index === 2 && banners[0] && <ArticleBanner banner={banners[0]} index={0} />}
-                  {index === 7 && banners[1] && <ArticleBanner banner={banners[1]} index={1} />}
+                  {index === middleBannerAfter && activeBanners[1] && <ArticleBanner banner={activeBanners[1]} index={1} />}
                 </div>
               ))}
 
               {post.table && (
-                <section className="article-card article-table" id="control-table" data-article-table="ap-controls">
-                  <h2>{post.table.title}</h2>
+                <section className="article-card article-table" data-article-table="ap-controls">
+                  <h2 id="control-table">{post.table.title}</h2>
                   <p>{post.table.intro}</p>
                   <div className="table-scroll" role="region" aria-label={`${post.table.title}. Scroll horizontally to see all columns.`} tabIndex={0}>
                     <table>
@@ -240,8 +251,8 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
                 </section>
               )}
 
-              {post.chart && <div id="evidence-chart"><DetectionChart chart={post.chart} /></div>}
-              {post.graphic && <div id="handoff-graphic"><HandoffGraphic graphic={post.graphic} /></div>}
+              {post.chart && <div className="article-visual-wrap"><DetectionChart chart={post.chart} /></div>}
+              {post.graphic && <div className="article-visual-wrap"><HandoffGraphic graphic={post.graphic} /></div>}
 
               {post.quote && (
                 <figure className="expert-quote" data-expert-quote="ic3">
@@ -253,30 +264,30 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
               )}
 
               {faqs.length > 0 && (
-                <section className="article-card article-faq" id="owner-questions">
-                  <h2>Questions owners ask</h2>
-                  {faqs.map((faq: readonly string[]) => <div key={faq[0]}><h3>{faq[0]}</h3><p>{faq[1]}</p></div>)}
+                <section className="article-card article-faq">
+                  <h2 id="owner-questions">Questions owners ask</h2>
+                  {faqs.map((faq: readonly string[]) => <div key={faq[0]}><h3>{faq[0]}</h3>{String(faq[1]).split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>)}
                 </section>
               )}
 
-              {Array.isArray(post.relatedLinks) && (
-                <section className="article-card related-guides" id="keep-planning">
-                  <h2>Keep planning</h2>
-                  <ul>{post.relatedLinks.map((link: readonly string[]) => <li key={link[1]}><a href={link[1]}>{link[0]}</a></li>)}</ul>
+              {relatedLinks.length > 0 && (
+                <section className="article-card related-guides">
+                  <h2 id="keep-planning">Keep planning</h2>
+                  <ul>{relatedLinks.map((link: readonly string[]) => <li key={link[1]}><a href={link[1]}>{link[0]}</a></li>)}</ul>
                 </section>
               )}
-
-              {banners[2] && <ArticleBanner banner={banners[2]} index={2} />}
 
               {sources.length > 0 && (
-                <section className="article-card article-sources" id="sources">
-                  <h2>Sources</h2>
+                <section className="article-card article-sources">
+                  <h2 id="sources">Sources</h2>
                   <ol>{sources.map((source: any) => <li key={source.url}><a href={source.url}>{source.name}</a></li>)}</ol>
                 </section>
               )}
-            </>
+
+              {activeBanners[2] && <ArticleBanner banner={activeBanners[2]} index={2} />}
+            </div>
           ) : (
-            <section className="article-card">
+            <section className="article-card article-body">
               <h2 id="defined-process">Start with a defined process</h2>
               <p>For Philippines-based staffing, document the work, tools, schedule, and expected result before candidate matching. Keep business judgment and final approvals with a named manager.</p>
               <aside className='article-rotation-banner article-rotation-banner-middle' data-article-banner='true'><p className='eyebrow'>Midpoint planning check</p><h2>Compare providers against one written workflow</h2><p>Use one task lane, one reviewer, and one quality check so each provider conversation is easier to judge.</p><a className='btn' href='/contact-us'>Contact Us</a></aside><h2 id="representative-examples">Prepare representative examples</h2>
@@ -285,7 +296,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
               <p>Provide only the access needed for the position and use named accounts where possible. Write down which questions need approval and who receives them.</p>
             </section>
           )}
-        </div><ArticleSidebar items={toc} published={formatReaderDate(post.published)} updated={formatReaderDate(post.updated)} readingLabel={`${post.minutes || 7} minute read`} related={(post.relatedLinks || []).map((link: readonly string[]) => ({ label: link[0], href: link[1] }))}/></article>
+        </div><ArticleSidebar items={toc} published={formatReaderDate(post.published)} updated={formatReaderDate(post.updated)} readingLabel={`${post.minutes || 7} minute read`} related={[]}/></article>
         {!richArticle && <CTA />}
       <Planning /></main>
       <Footer />

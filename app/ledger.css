@@ -5051,3 +5051,74 @@ main > .article-layout,
     display: none;
   }
 }
+
+/* 2026-12-18 article template repair: compact hero, body CTAs, sticky rail */
+.article-page .article-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
+  gap: 28px;
+  align-items: start;
+  padding: 34px 36px;
+}
+.article-page .article-header-copy { min-width: 0; }
+.article-page .article-featured-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: none;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.article-page .article-body .article-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 12px 18px;
+  border: 1px solid var(--ld-lime);
+  border-radius: 999px;
+  background: var(--ld-lime);
+  color: var(--ld-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.article-page .article-body .article-banner-cta:hover { filter: brightness(.96); }
+.article-page .article-aside {
+  position: sticky;
+  top: 94px;
+  align-self: start;
+  min-height: calc(100dvh - 118px);
+  max-height: calc(100dvh - 118px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.article-page .article-aside-scroll {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+.article-page .article-sidebar-cta { text-decoration: none; }
+.article-page .article-body h2[id],
+.article-page .article-body h3[id] { scroll-margin-top: 104px; }
+@media (max-width: 1023px) {
+  .article-page .article-header {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px 20px;
+  }
+  .article-page .article-featured-image {
+    max-height: none;
+    margin: 0;
+  }
+  .article-page .article-aside {
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+  }
+}
