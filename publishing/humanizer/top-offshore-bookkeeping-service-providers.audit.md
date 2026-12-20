@@ -2,7 +2,7 @@
 
 Policy: plain-language-humanizer-2026-12-08. Skill commit: a32f24407364c74c812b43c15926d638bee1e072.
 Input snapshot: publishing/humanizer/top-offshore-bookkeeping-service-providers.before.md (sha256 bc48f40dc67f4de63f2c05789bc3bc05f84805f945204221bf4a8fdcf90eb568).
-Final article: content/blog/top-offshore-bookkeeping-service-providers.md (sha256 214b00f437da71b44f5821009f1d665761f1b9acf68bad258fd0d42148e0a3d2).
+Final article: content/blog/top-offshore-bookkeeping-service-providers.md (sha256 08ab6a5abf74328044516bb5c1c20cd89130cd6cbc37deba2521dfad2971cfbf).
 
 ## Humanize pass
 
@@ -13,7 +13,7 @@ Final article: content/blog/top-offshore-bookkeeping-service-providers.md (sha25
 
 ## Fresh first-party check and factual preservation
 
-Checked all 25 provider homepages and the linked service pages on 2026-12-18 (saved evidence: state/sheet-execution/2026-12-18/offshorebookkeepers.source-evidence.json and offshorebookkeepers.scope-check.json).
+Checked all 25 provider homepages and the linked service pages on 2026-12-18 (saved evidence: state/sheet-execution/2026-12-18/offshorebookkeepers.source-evidence.json and offshorebookkeepers.scope-check.json). Rechecked the 25 homepages and 10 service pages for the 2026-12-19 publishing window (saved evidence: state/sheet-execution/2026-12-19/offshorebookkeepers.source-evidence.json, offshorebookkeepers.scope-check.json and offshorebookkeepers.service-pages-check.json): the same 24 homepages loaded HTTP 200 with a StealthAgents link or owner label, and hireoffshoreteams.com again failed with a TLS error. Profile 9's check date now reads December 19, 2026; all other facts below are unchanged and still supported.
 
 - Corrected the ownership count from 25 to 24 because hireoffshoreteams.com did not load (TLS failure). The remaining 24 loaded pages show a StealthAgents link or "Powered by StealthAgents" label. Fixed this in the intro, takeaways, FAQ, and profile 9.
 - Matched HireBackOffice wording: "part of the StealthAgents managed support network" instead of "group". Kept the verified parent-company wording for Offshore Advantages and Outsource Accounts Payable.
@@ -32,6 +32,7 @@ Checked all 25 provider homepages and the linked service pages on 2026-12-18 (sa
 
 ## Final fix pass
 
-- Verified title and meta description match the pinned brief exactly, slug and filename match, date is 2026-12-18, and the article is 2-3 short sentences per paragraph.
+- Verified title and meta description match the pinned brief exactly, slug and filename match, published and updated dates are 2026-12-19, and the article is 2-3 short sentences per paragraph.
+- Date refresh for the 2026-12-19 publishing window: updated frontmatter published/updated to 2026-12-19 and profile 9 check date to December 19, 2026 from the fresh first-party check. No other prose, facts, links, headings or table rows changed; regenerated the final article sha256 in this audit and the manifest after the edit.
 - Re-read the full file after edits. No unreviewed sections. Facts checked against first-party pages; no invented quotes, results, prices, or personal experience.
 - Layout repair (rendered checks): split the four-sentence ownership paragraph and the four-sentence first FAQ answer into two short paragraphs each at sentence boundaries. Every word, fact, link, heading and table row is unchanged; only paragraph breaks changed, so body paragraphs stay within the 2-3 sentence rule. Regenerated the final article sha256 in this audit and the manifest.
