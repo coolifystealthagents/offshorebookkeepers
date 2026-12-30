@@ -263,8 +263,8 @@ export default function Home() {
         <section className="ld-section">
           <div className="ld-container ld-team">
             <figure className="ld-team-media" data-reveal data-tilt data-tilt-strength="2">
-              <img src="/brand/stealth-agents-team-bacolod.webp" width="1536" height="1024" alt="The official StealthAgents operations team in Bacolod" loading="lazy" />
-              <figcaption>StealthAgents team · Bacolod City, Philippines</figcaption>
+              <img src="/section-images/M-PEOPLE-005.webp" width="2048" height="1374" alt="Assistant meeting with colleagues" loading="lazy" />
+              <figcaption>Illustration of a team meeting</figcaption>
             </figure>
             <div className="ld-team-copy" data-reveal style={{ '--ld-delay': '90ms' } as CSSProperties}>
               <p className="ld-eyebrow">The team behind the handoff</p>
